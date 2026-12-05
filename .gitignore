@@ -14,3 +14,6 @@ src/assets/images/photos/photo-1.jpg
 src/assets/images/photos/photo-2.jpg
 src/assets/images/photos/photo-3.jpg
 src/assets/images/photos/photo-5.jpg
+
+# Resume PDF source/output stay local (they contain contact details)
+resume-pdf/
