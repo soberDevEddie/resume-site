@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section id="about" className="position-relative padding-medium">
       <div className="position-absolute end-0 z-n1 d-none d-lg-flex">
-        <img src={images.pattern1} alt="" />
+        <img src={images.pattern1} alt="" className="pattern" />
       </div>
       <div className="container padding-small">
         <div className="row">

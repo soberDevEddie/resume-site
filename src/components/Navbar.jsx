@@ -17,7 +17,7 @@ const LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const { name, title, contact, testimonials } = resume
+  const { handle, name, title, contact, testimonials } = resume
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY >= 200)
@@ -30,10 +30,10 @@ export default function Navbar() {
 
   return (
     <nav className={`main-menu d-flex navbar fixed-top py-4 ${scrolled ? 'bg-primary' : ''}`}>
-      <div className="container">
+      <div className="container gap-4">
         <div className="main-logo">
           <a href="#hero" className="text-white fw-bold fs-4 lh-1 d-flex align-items-baseline gap-3">
-            <span>{name}</span>
+            <span>{handle || name}</span>
             {title && (
               <span className="d-none d-md-inline text-uppercase fw-normal fs-6" style={{ letterSpacing: '0.2rem' }}>
                 {title}
@@ -44,31 +44,31 @@ export default function Navbar() {
 
         <SocialLinks className="d-none d-lg-flex gap-3 m-0" />
 
-        <div className="d-none d-lg-flex align-items-end">
-          <ul className="d-flex justify-content-end list-unstyled m-0 gap-3">
+        {/* Email only fit comfortably on wide screens; it's also in the menu and footer */}
+        <div className="d-none d-xl-flex align-items-end">
+          <ul className="d-flex justify-content-end list-unstyled m-0 gap-4">
             <li>
               <Icon name="envelope" size={20} className="text-white me-1" />
               <a href={`mailto:${contact.email}`} className="text-white">
                 {contact.email}
               </a>
             </li>
-            <li>
-              <Icon name="phone" size={20} className="text-white me-1" />
-              <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} className="text-white">
-                {contact.phone}
-              </a>
-            </li>
           </ul>
         </div>
 
-        <button
-          className="navbar-toggler border-0 shadow-none p-0"
-          type="button"
-          aria-label="Open menu"
-          onClick={() => setOpen(true)}
-        >
-          <Icon name="menu" size={30} className="text-white" />
-        </button>
+        <div className="d-flex align-items-center gap-3 gap-md-4 ms-auto ms-xl-0">
+          <a href="#contact" className="btn nav-cta">
+            Contact me
+          </a>
+          <button
+            className="navbar-toggler border-0 shadow-none p-0"
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setOpen(true)}
+          >
+            <Icon name="menu" size={30} className="text-white" />
+          </button>
+        </div>
 
         <Offcanvas show={open} onHide={() => setOpen(false)} placement="end">
           <Offcanvas.Header closeButton closeVariant="white" className="justify-content-center p-4" />
@@ -85,17 +85,11 @@ export default function Navbar() {
 
             <SocialLinks className="d-flex d-lg-none justify-content-center gap-3 mt-5 mb-3" />
 
-            <ul className="d-block d-lg-none list-unstyled my-3">
+            <ul className="d-block d-xl-none list-unstyled my-3">
               <li className="text-center">
                 <Icon name="envelope" size={20} className="text-white me-1" />
                 <a href={`mailto:${contact.email}`} className="text-white">
                   {contact.email}
-                </a>
-              </li>
-              <li className="text-center">
-                <Icon name="phone" size={20} className="text-white me-1" />
-                <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} className="text-white">
-                  {contact.phone}
                 </a>
               </li>
             </ul>

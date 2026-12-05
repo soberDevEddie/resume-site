@@ -9,7 +9,7 @@ export default function Testimonials() {
   return (
     <section id="testimonial" className="position-relative">
       <div className="position-absolute end-0 z-n1 d-none d-lg-flex">
-        <img src={images.pattern2} alt="" />
+        <img src={images.pattern2} alt="" className="pattern" />
       </div>
       <h6 className="text-center my-3">Testimonials</h6>
 

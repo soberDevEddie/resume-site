@@ -11,6 +11,8 @@ import headshot from '../assets/images/photos/photo-4.jpg'
 
 const resume = {
   name: 'Eduardo Ocampo',
+  // Shown in the navbar instead of the full name
+  handle: 'soberDevEddie',
   title: 'Junior Full-Stack Developer',
   copyrightYear: new Date().getFullYear(),
 
@@ -20,6 +22,8 @@ const resume = {
   contact: {
     email: 'eocampo52@gmail.com',
     address: 'Chicago, IL',
+    // Contact form submissions are sent to this Formspree endpoint (emailed to you).
+    formEndpoint: 'https://formspree.io/f/mdeznrlr',
   },
 
   // `icon` must be one of: facebook, instagram, twitter, skype, linkedin, dribbble, github
@@ -33,6 +37,9 @@ const resume = {
     blurb:
       'Hands-on experience building production applications using React, Next.js, Node.js, and MongoDB. Currently studying Computer Science at Triton Community College. Proven ability to deliver both frontend-focused marketing sites and complex full-stack applications. Seeking freelance and contract development work.',
   },
+
+  // Shown as a badge in the hero. Set to null to hide it. Update the text each year.
+  sobriety: { label: '4 years sober' },
 
   skills: [
     { group: 'Frontend', items: ['React', 'Next.js', 'HTML', 'CSS', 'Bootstrap', 'Tailwind CSS'] },
@@ -51,10 +58,12 @@ const resume = {
     eyebrow: 'Featured projects',
     heading: 'Things I’ve built',
     blurb: 'A mix of full-stack apps and client-facing sites, all deployed and live.',
+    // Cards are shown newest first, sorted by `date` (YYYY-MM or YYYY-MM-DD, from each repo's creation date).
     // `image` is optional — import a screenshot and add `image: shot` to show it.
     items: [
       {
         title: 'FlashStudy',
+        date: '2026-08-31',
         description:
           'Study app where users create and organize flashcards by subject, track progress, and authenticate.',
         tech: ['Next.js', 'React', 'Node.js', 'MongoDB'],
@@ -62,6 +71,7 @@ const resume = {
       },
       {
         title: 'Nobleck Auto Repair',
+        date: '2026-10',
         description:
           'Website for a Chicago auto repair shop with service details, customer reviews, tap-to-call and text actions, and a step-by-step appointment request form.',
         tech: ['Next.js', 'React'],
@@ -69,6 +79,7 @@ const resume = {
       },
       {
         title: 'GitHub Finder',
+        date: '2025-12',
         description:
           'Search tool that displays GitHub user profiles and repositories using real-time GitHub API integration.',
         tech: ['React', 'GitHub API'],
@@ -76,6 +87,7 @@ const resume = {
       },
       {
         title: 'Netflix Clone',
+        date: '2026-08-06',
         description:
           'Streaming UI that fetches and displays movies and shows from the TMDB API in a Netflix-style layout.',
         tech: ['React', 'TMDB API'],
@@ -83,6 +95,7 @@ const resume = {
       },
       {
         title: 'Alexa Flower Shop & Alex’s Hair Studio',
+        date: '2026-08-24',
         description:
           'React landing and brochure sites for two local businesses, with service listings and booking information.',
         tech: ['React'],
@@ -92,6 +105,21 @@ const resume = {
         ],
       },
     ],
+  },
+
+  // "Latest builds" carousel: pulls your public GitHub repos at page load and shows every repo that has
+  // a deployed site (the repo's "Website" field, which Vercel/Netlify links can fill in), newest first.
+  // To add a project: deploy it, then set the repo's Website field to the live URL. Nothing to edit here.
+  liveFeed: {
+    github: 'soberDevEddie',
+    eyebrow: 'Latest builds',
+    heading: 'What I’m building now',
+    blurb: 'Fresh from GitHub: every new project appears here automatically once it’s live.',
+    limit: 8,
+    // Repo names to never show (this website, and anything you don't want listed).
+    exclude: ['resume-site'],
+    // Repos to show even though they're already in "Things I've built" above.
+    alwaysInclude: ['AlexHairStudio'],
   },
 
   testimonials: [],
@@ -116,9 +144,9 @@ const resume = {
 
   experience: [
     {
-      period: '2023 - present',
+      period: 'Nov 2026 - present',
       title: 'Service Porter',
-      place: 'Alliance Service Group, Chicago, IL',
+      place: 'Infiniti of Chicago, Chicago, IL',
       bullets: [
         'Communicated with coworkers and managers on completed tasks and technical issues',
         'Kept operations seamless during high-volume periods',

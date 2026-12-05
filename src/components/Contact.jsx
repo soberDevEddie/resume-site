@@ -2,20 +2,31 @@ import { useState } from 'react'
 import SocialLinks from './SocialLinks'
 import resume from '../data/resume'
 
-// There is no backend, so the form opens the visitor's mail client with the
-// message pre-filled. Swap `handleSubmit` for a fetch() to Formspree, Resend,
-// a serverless function, etc. if you want in-page sending.
+// Submissions are POSTed to Formspree (resume.contact.formEndpoint), which emails them.
+// `_gotcha` is a hidden honeypot field: real visitors never fill it, bots usually do.
 export default function Contact() {
   const { contact, contactSection, name, copyrightYear } = resume
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', _gotcha: '' })
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Message from ${form.name}`)
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
-    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
+    if (status === 'sending') return
+    setStatus('sending')
+    try {
+      const res = await fetch(contact.formEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`)
+      setForm({ name: '', email: '', message: '', _gotcha: '' })
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
   }
 
   const inputClass = 'form-control w-100 rounded-0 border-0 ps-4 py-3'
@@ -35,8 +46,6 @@ export default function Contact() {
             </a>
             <p className="text-white mt-3">
               {contact.address}
-              <br />
-              {contact.phone}
             </p>
             <SocialLinks className="d-flex gap-3 m-0" />
           </div>
@@ -76,10 +85,45 @@ export default function Contact() {
                   required
                 />
               </div>
+
+              {/* Honeypot: hidden from people and screen readers */}
+              <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                <label>
+                  Leave this empty
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form._gotcha}
+                    onChange={update}
+                  />
+                </label>
+              </div>
+
               <div className="d-grid">
-                <button type="submit" className="btn btn-primary text-start ps-4 py-3">
-                  Submit
+                <button
+                  type="submit"
+                  className="btn btn-primary text-start ps-4 py-3"
+                  disabled={status === 'sending'}
+                >
+                  {status === 'sending' ? 'Sending…' : 'Submit'}
                 </button>
+              </div>
+
+              <div aria-live="polite" className="mt-3">
+                {status === 'success' && (
+                  <p className="text-white m-0">Thanks! Your message was sent, and I’ll reply soon.</p>
+                )}
+                {status === 'error' && (
+                  <p className="text-white m-0">
+                    Sorry, that didn’t send. Please email me directly at{' '}
+                    <a href={`mailto:${contact.email}`} className="text-white text-decoration-underline">
+                      {contact.email}
+                    </a>
+                    .
+                  </p>
+                )}
               </div>
             </form>
           </div>

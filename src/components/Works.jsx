@@ -1,8 +1,12 @@
 import resume from '../data/resume'
+import LivePreview from './LivePreview'
 
 export default function Works() {
   const { works } = resume
   if (!works.items.length) return null
+  const items = [...works.items].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+  const fmt = (d) =>
+    d ? new Date(`${d.length === 7 ? d + '-01' : d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : ''
   return (
     <section id="works" className="padding-medium">
       <div className="container">
@@ -14,17 +18,24 @@ export default function Works() {
           </div>
         </div>
         <div className="row">
-          {works.items.map((w, i) => (
+          {items.map((w, i) => (
             <div
               // Center a lone last card instead of leaving it stranded on the left
               className={`col-md-6 mb-5${
-                works.items.length % 2 === 1 && i === works.items.length - 1 ? ' offset-md-3' : ''
+                items.length % 2 === 1 && i === items.length - 1 ? ' offset-md-3' : ''
               }`}
               key={w.title}
             >
               <div className="h-100 border border-dark p-4 d-flex flex-column">
-                {w.image && <img src={w.image} alt={w.title} className="img-fluid mb-4" />}
+                {w.image ? (
+                  <img src={w.image} alt={w.title} className="img-fluid mb-4" />
+                ) : (
+                  (w.preview || w.links[0]?.href) && (
+                    <LivePreview url={w.preview || w.links[0].href} title={w.title} />
+                  )
+                )}
                 <h5 className="mb-2">{w.title}</h5>
+                {w.date && <div className="small text-black-50 text-uppercase mb-2">{fmt(w.date)}</div>}
                 <p className="mb-3">{w.description}</p>
                 <ul className="list-unstyled d-flex flex-wrap gap-2 mb-4">
                   {w.tech.map((t) => (
