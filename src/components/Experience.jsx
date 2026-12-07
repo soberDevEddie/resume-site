@@ -1,36 +1,42 @@
 import resume from '../data/resume'
+import SectionHead from './SectionHead'
 
 export default function Experience() {
   const { education, experience } = resume
   return (
-    <section id="education" className="position-relative padding-medium">
-      <div className="container">
-        <div className="row">
-          <div className="offset-lg-1 col-lg-4 mb-5 mb-lg-0">
-            <h3 className="text-uppercase mb-5">Education</h3>
-            {education.map((e) => (
-              <div className="mb-3" key={`${e.period}-${e.title}`}>
-                <h4 className="fw-bold display-6 m-0">{e.period}</h4>
-                <p className="fw-bold fst-italic text-black-50 m-0">{e.title}</p>
-                <p className="text-black-50">{e.place}</p>
-              </div>
-            ))}
+    <section id="education" className="section">
+      <div className="wrap">
+        <SectionHead eyebrow="Experience" title="Where I’ve *worked and learned*" />
+        <div className="exp-grid">
+          <div className="card-soft">
+            <h3 className="card-label">Work experience</h3>
+            <ol className="timeline">
+              {experience.map((x) => (
+                <li key={`${x.period}-${x.place}`}>
+                  <span className="chip">{x.period}</span>
+                  <h4>{x.title}</h4>
+                  <p className="timeline-place">{x.place}</p>
+                  <ul className="timeline-bullets">
+                    {x.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="offset-lg-2 col-lg-4">
-            <h3 className="text-uppercase mb-5">Work Experience</h3>
-            {experience.map((x) => (
-              <div className="mb-3" key={`${x.period}-${x.place}`}>
-                <h4 className="fw-bold display-6 m-0">{x.period}</h4>
-                <p className="fw-bold fst-italic text-black-50 m-0">
-                  {x.title}: <span className="fw-normal">{x.place}</span>
-                </p>
-                <ul className="text-black-50 ps-3">
-                  {x.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+
+          <div className="card-soft">
+            <h3 className="card-label">Education</h3>
+            <ol className="timeline">
+              {education.map((e) => (
+                <li key={`${e.period}-${e.title}`}>
+                  <span className="chip">{e.period}</span>
+                  <h4>{e.title}</h4>
+                  <p className="timeline-place">{e.place}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

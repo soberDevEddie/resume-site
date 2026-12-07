@@ -4,13 +4,14 @@ import Icon from './Icon'
 import SocialLinks from './SocialLinks'
 import resume from '../data/resume'
 
+// `bar: true` links also appear in the top bar on wide screens; every link is in the menu.
 const LINKS = [
   { label: 'Home', href: '#hero' },
-  { label: 'Skills', href: '#about' },
+  { label: 'Skills', href: '#about', bar: true },
   { label: 'Expertise', href: '#expertise' },
-  { label: 'Work', href: '#works' },
+  { label: 'Work', href: '#works', bar: true },
   { label: 'Testimonials', href: '#testimonial' },
-  { label: 'Experience', href: '#education' },
+  { label: 'Experience', href: '#education', bar: true },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -20,7 +21,7 @@ export default function Navbar() {
   const { handle, name, title, contact, testimonials } = resume
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY >= 200)
+    const onScroll = () => setScrolled(window.scrollY >= 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -29,73 +30,59 @@ export default function Navbar() {
   const links = LINKS.filter((l) => l.href !== '#testimonial' || testimonials.length > 0)
 
   return (
-    <nav className={`main-menu d-flex navbar fixed-top py-4 ${scrolled ? 'bg-primary' : ''}`}>
-      <div className="container gap-4">
-        <div className="main-logo">
-          <a href="#hero" className="text-white fw-bold fs-4 lh-1 d-flex align-items-baseline gap-3">
-            <span>{handle || name}</span>
-            {title && (
-              <span className="d-none d-md-inline text-uppercase fw-normal fs-6" style={{ letterSpacing: '0.2rem' }}>
-                {title}
-              </span>
-            )}
-          </a>
-        </div>
+    <header className={`topbar${scrolled ? ' topbar-scrolled' : ''}`}>
+      <nav className="topbar-inner">
+        <a href="#hero" className="brand">
+          <span className="brand-name">{handle || name}</span>
+          {title && <span className="brand-sub d-none d-md-inline">{title}</span>}
+        </a>
 
-        <SocialLinks className="d-none d-lg-flex gap-3 m-0" />
+        <ul className="topbar-links">
+          {links
+            .filter((l) => l.bar)
+            .map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+        </ul>
 
-        {/* Email only fit comfortably on wide screens; it's also in the menu and footer */}
-        <div className="d-none d-xl-flex align-items-end">
-          <ul className="d-flex justify-content-end list-unstyled m-0 gap-4">
-            <li>
-              <Icon name="envelope" size={20} className="text-white me-1" />
-              <a href={`mailto:${contact.email}`} className="text-white">
-                {contact.email}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="d-flex align-items-center gap-3 gap-md-4 ms-auto ms-xl-0">
-          <a href="#contact" className="btn nav-cta">
+        <div className="topbar-actions">
+          <a href="#contact" className="btn-pill btn-pill-primary btn-pill-sm">
             Contact me
           </a>
           <button
-            className="navbar-toggler border-0 shadow-none p-0"
+            className="menu-btn"
             type="button"
             aria-label="Open menu"
             onClick={() => setOpen(true)}
           >
-            <Icon name="menu" size={30} className="text-white" />
+            <Icon name="menu" size={26} />
           </button>
         </div>
 
         <Offcanvas show={open} onHide={() => setOpen(false)} placement="end">
-          <Offcanvas.Header closeButton closeVariant="white" className="justify-content-center p-4" />
+          <Offcanvas.Header closeButton className="p-4" />
           <Offcanvas.Body className="d-flex flex-column justify-content-between">
-            <ul className="navbar-nav menu-list list-unstyled d-flex p-5 pt-0">
+            <ul className="menu-list">
               {links.map((l) => (
-                <li className="nav-item" key={l.href}>
-                  <a href={l.href} className="nav-link fs-4 p-0" onClick={() => setOpen(false)}>
+                <li key={l.href}>
+                  <a href={l.href} onClick={() => setOpen(false)}>
                     {l.label}
                   </a>
                 </li>
               ))}
             </ul>
 
-            <SocialLinks className="d-flex d-lg-none justify-content-center gap-3 mt-5 mb-3" />
-
-            <ul className="d-block d-xl-none list-unstyled my-3">
-              <li className="text-center">
-                <Icon name="envelope" size={20} className="text-white me-1" />
-                <a href={`mailto:${contact.email}`} className="text-white">
-                  {contact.email}
-                </a>
-              </li>
-            </ul>
+            <div>
+              <SocialLinks className="d-flex gap-3 mb-3 m-0" />
+              <a href={`mailto:${contact.email}`} className="menu-email">
+                <Icon name="envelope" size={20} /> {contact.email}
+              </a>
+            </div>
           </Offcanvas.Body>
         </Offcanvas>
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }

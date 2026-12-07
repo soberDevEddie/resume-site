@@ -3,8 +3,6 @@
 // Set any list to [] (e.g. testimonials) to hide that section.
 // ─────────────────────────────────────────────────────────────
 
-import pattern1 from '../assets/images/background-1.png'
-import pattern2 from '../assets/images/background-2.png'
 // Other shots are in src/assets/images/photos (photo-1..5.jpg) if you want to swap.
 // photo-4 is the bow tie shot, already cropped to remove other people at the edge.
 import headshot from '../assets/images/photos/photo-4.jpg'
@@ -17,7 +15,7 @@ const resume = {
   copyrightYear: new Date().getFullYear(),
 
   // Hero photo (set `banner` to null for no photo).
-  images: { banner: headshot, pattern1, pattern2 },
+  images: { banner: headshot },
 
   contact: {
     email: 'eocampo52@gmail.com',
@@ -33,7 +31,8 @@ const resume = {
   ],
 
   hero: {
-    headline: 'Full-stack developer building real apps with React and Node',
+    headline: 'Full-stack developer building',
+    highlight: 'real apps with React and Node',
     blurb:
       'Hands-on experience building production applications using React, Next.js, Node.js, and MongoDB. Currently studying Computer Science at Triton Community College. Proven ability to deliver both frontend-focused marketing sites and complex full-stack applications. Seeking freelance and contract development work.',
   },
@@ -56,7 +55,7 @@ const resume = {
 
   works: {
     eyebrow: 'Featured projects',
-    heading: 'Things I’ve built',
+    heading: 'Things I’ve *built*',
     blurb: 'A mix of full-stack apps and client-facing sites, all deployed and live.',
     // Cards are shown newest first, sorted by `date` (YYYY-MM or YYYY-MM-DD, from each repo's creation date).
     // `image` is optional — import a screenshot and add `image: shot` to show it.
@@ -113,7 +112,7 @@ const resume = {
   liveFeed: {
     github: 'soberDevEddie',
     eyebrow: 'Latest builds',
-    heading: 'What I’m building now',
+    heading: 'What I’m *building now*',
     blurb: 'Fresh from GitHub: every new project appears here automatically once it’s live.',
     limit: 8,
     // Repo names to never show (this website, and anything you don't want listed).

@@ -1,41 +1,36 @@
 import resume from '../data/resume'
+import SectionHead from './SectionHead'
 
 export default function Skills() {
-  const { skills, availableFor, images } = resume
+  const { skills, availableFor } = resume
   return (
-    <section id="about" className="position-relative padding-medium">
-      <div className="position-absolute end-0 z-n1 d-none d-lg-flex">
-        <img src={images.pattern1} alt="" className="pattern" />
-      </div>
-      <div className="container padding-small">
-        <div className="row">
-          <div className="offset-lg-1 col-lg-5 mb-5 mb-lg-0">
-            <h3 className="text-uppercase mb-5">Technical Skills</h3>
-            {skills.map((s) => (
-              <div className="mb-4" key={s.group}>
-                <h6 className="fw-bold mb-3">{s.group}</h6>
-                <ul className="list-unstyled d-flex flex-wrap gap-2 m-0">
-                  {s.items.map((item) => (
-                    <li key={item} className="border border-dark px-3 py-1 lh-base">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <section id="about" className="section">
+      <div className="wrap">
+        <SectionHead eyebrow="Technical skills" title="The tools I *build with*" />
+
+        <div className="skills-grid">
+          {skills.map((s) => (
+            <div className="card-soft" key={s.group}>
+              <h3 className="card-label">{s.group}</h3>
+              <ul className="tag-list tag-list-lg">
+                {s.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {availableFor && (
+          <div className="available">
+            <span className="available-label">{availableFor.heading}</span>
+            {availableFor.items.map((item) => (
+              <span className="chip chip-solid" key={item}>
+                {item}
+              </span>
             ))}
           </div>
-
-          {availableFor && (
-            <div className="offset-lg-1 col-lg-4">
-              <h3 className="text-uppercase mb-5">{availableFor.heading}</h3>
-              {availableFor.items.map((item) => (
-                <h4 key={item} className="fw-bold display-4 m-0">
-                  {item}
-                </h4>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </section>
   )

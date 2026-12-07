@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Keyboard, Mousewheel, Pagination } from 'swiper/modules'
-import LivePreview from './LivePreview'
+import ProjectCard from './ProjectCard'
+import SectionHead from './SectionHead'
 import resume from '../data/resume'
 
 const CACHE_MS = 60 * 60 * 1000 // GitHub's unauthenticated limit is 60 requests/hour, so cache for an hour
@@ -82,72 +83,64 @@ export default function LatestBuilds() {
   if (!liveFeed || !projects.length) return null
 
   return (
-    <section id="latest" className="padding-small">
-      <div className="container">
-        <div className="text-center mb-5">
-          <h6 className="mb-3">{liveFeed.eyebrow}</h6>
-          <h3 className="my-4">{liveFeed.heading}</h3>
-          <p>{liveFeed.blurb}</p>
-        </div>
+    <section id="latest" className="band-wrap">
+      <div className="band">
+        <div className="wrap">
+          <SectionHead eyebrow={liveFeed.eyebrow} title={liveFeed.heading} sub={liveFeed.blurb} dark />
 
-        <div className="latest-wrap position-relative">
-          <button
-            type="button"
-            className="latest-nav latest-prev"
-            aria-label="Previous projects"
-            disabled={edge.start}
-            onClick={() => swiper?.slidePrev()}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="latest-nav latest-next"
-            aria-label="Next projects"
-            disabled={edge.end}
-            onClick={() => swiper?.slideNext()}
-          >
-            ›
-          </button>
-        <Swiper
-          className="latest-swiper pb-5"
-          modules={[Autoplay, Keyboard, Mousewheel, Pagination]}
-          onSwiper={setSwiper}
-          onSlideChange={(sw) => setEdge({ start: sw.isBeginning, end: sw.isEnd })}
-          onReachEnd={(sw) => setEdge({ start: sw.isBeginning, end: true })}
-          onFromEdge={(sw) => setEdge({ start: sw.isBeginning, end: sw.isEnd })}
-          grabCursor
-          keyboard={{ enabled: true, onlyInViewport: true }}
-          // Two-finger trackpad swipes (and shift+scroll) move the carousel; vertical scrolling still scrolls the page
-          mousewheel={{ forceToAxis: true, releaseOnEdges: true }}
-          spaceBetween={24}
-          slidesPerView={1}
-          breakpoints={{ 768: { slidesPerView: 2 }, 1200: { slidesPerView: 3 } }}
-          pagination={{ clickable: true }}
-          autoplay={{ delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: true }}
-        >
-          {projects.map((p) => (
-            <SwiperSlide key={p.url} className="h-auto">
-              <div className="h-100 border border-dark p-3 d-flex flex-column">
-                <LivePreview url={p.url} title={p.name} />
-                <h5 className="mb-1">{p.name}</h5>
-                <div className="small text-black-50 text-uppercase mb-2">
-                  {new Date(p.created).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                  {p.language ? ` · ${p.language}` : ''}
-                </div>
-                {p.description && <p className="mb-3 small">{p.description}</p>}
-                <div className="mt-auto d-flex gap-4">
-                  <a href={p.url} target="_blank" rel="noreferrer" className="fw-bold text-uppercase text-decoration-underline small">
-                    Live site ↗
-                  </a>
-                  <a href={p.repo} target="_blank" rel="noreferrer" className="fw-bold text-uppercase text-decoration-underline small">
-                    Code ↗
-                  </a>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+          <div className="latest-wrap position-relative">
+            <button
+              type="button"
+              className="latest-nav latest-prev"
+              aria-label="Previous projects"
+              disabled={edge.start}
+              onClick={() => swiper?.slidePrev()}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="latest-nav latest-next"
+              aria-label="Next projects"
+              disabled={edge.end}
+              onClick={() => swiper?.slideNext()}
+            >
+              ›
+            </button>
+            <Swiper
+              className="latest-swiper"
+              modules={[Autoplay, Keyboard, Mousewheel, Pagination]}
+              onSwiper={setSwiper}
+              onSlideChange={(sw) => setEdge({ start: sw.isBeginning, end: sw.isEnd })}
+              onReachEnd={(sw) => setEdge({ start: sw.isBeginning, end: true })}
+              onFromEdge={(sw) => setEdge({ start: sw.isBeginning, end: sw.isEnd })}
+              grabCursor
+              keyboard={{ enabled: true, onlyInViewport: true }}
+              // Two-finger trackpad swipes (and shift+scroll) move the carousel; vertical scrolling still scrolls the page
+              mousewheel={{ forceToAxis: true, releaseOnEdges: true }}
+              spaceBetween={24}
+              slidesPerView={1}
+              breakpoints={{ 768: { slidesPerView: 2 }, 1200: { slidesPerView: 3 } }}
+              pagination={{ clickable: true }}
+              autoplay={{ delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: true }}
+            >
+              {projects.map((p) => (
+                <SwiperSlide key={p.url} className="h-auto">
+                  <ProjectCard
+                    dark
+                    title={p.name}
+                    meta={`${new Date(p.created).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}${p.language ? ' · ' + p.language : ''}`}
+                    description={p.description}
+                    links={[
+                      { label: 'Live site', href: p.url },
+                      { label: 'Code', href: p.repo },
+                    ]}
+                    previewUrl={p.url}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
         </div>
       </div>
     </section>

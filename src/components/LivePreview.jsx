@@ -24,7 +24,7 @@ export default function LivePreview({ url, title }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`Open ${title} in a new tab`}
-      className="live-preview d-block mb-4 position-relative overflow-hidden"
+      className="live-preview"
       ref={box}
       style={{ aspectRatio: `${FRAME_W} / ${FRAME_H}` }}
     >
@@ -46,7 +46,7 @@ export default function LivePreview({ url, title }) {
           opacity: loaded ? 1 : 0,
         }}
       />
-      <span className="live-preview-live">● Live</span>
+      <span className="live-preview-live">Live</span>
     </a>
   )
 }
